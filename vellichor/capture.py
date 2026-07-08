@@ -1,7 +1,7 @@
 import cv2
 import time
 
-def run_capture_loop(camera_index: int = 0) -> None:
+def run_loop(camera_index: int = 0, on_frame= None, window_name: str = "Vellichor") -> None:
 
     cap = cv2.VideoCapture(camera_index)        # camera_index: camera to be used (By default 0 is index of inbuilt camera)
 
@@ -19,8 +19,10 @@ def run_capture_loop(camera_index: int = 0) -> None:
                 print("Error: can't recieve frame!")
                 break
 
-            frame = cv2.flip(frame, 1)
+            frame = cv2.flip(frame, 1) #Mirror the feed
 
+            if on_frame is not None:
+                frame = on_frame(frame)
             now = time.time()
             dt = now - prev_time
             prev_time = now
@@ -40,7 +42,7 @@ def run_capture_loop(camera_index: int = 0) -> None:
             )
 
 
-            cv2.imshow('live webcam stream', frame)
+            cv2.imshow(window_name, frame)
 
             if cv2.waitKey(1) & 0xFF == ord('q'):
                 break
@@ -49,4 +51,7 @@ def run_capture_loop(camera_index: int = 0) -> None:
         cap.release()
         cv2.destroyAllWindows()
 
-run_capture_loop(0)
+if __name__ == "__main__":
+    run_loop(window_name="Capture Test")
+
+

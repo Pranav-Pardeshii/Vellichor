@@ -1,4 +1,3 @@
-import time 
 import cv2
 import mediapipe as mp
 from vellichor.capture import run_loop
