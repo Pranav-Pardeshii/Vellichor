@@ -45,8 +45,8 @@ def run_pose_preview(camera_index: int = 0) -> None:
         extractor.draw_landmarks(frame, landmarks)
 
         if landmarks is not None:
-            left_hip = landmarks.landmark[mp.pose.PoseLandmark.LEFT_HIP]
-            left_shoulder = landmarks.landmark[mp.pose.PoseLandmark.LEFT_SHOULDER]
+            left_hip = landmarks.landmark[mp_pose.PoseLandmark.LEFT_HIP]
+            left_shoulder = landmarks.landmark[mp_pose.PoseLandmark.LEFT_SHOULDER]
             print(f"hip_y={left_hip.y:.3f}  shoulder_y={left_shoulder.y:.3f}", end="\r")
 
         return frame
