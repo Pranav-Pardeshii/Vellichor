@@ -3,14 +3,14 @@ import mediapipe as mp
 from vellichor.capture import run_loop
 
 mp_pose = mp.solutions.pose
-mp_drawing = mp.solutinos.drawing_utils
+mp_drawing = mp.solutions.drawing_utils
 
 class PoseExtractor:
     """Thin wrapper around mediapipe pose for a single person live webcam use case."""
 
     def __init__(self, min_detection_confidence: float= 0.5, min_tracking_confidence: float = 0.5):
         self._pose = mp_pose.Pose(
-            static_image_mode = False, #
+            static_image_mode = False, 
             model_complexity = 1,
             min_detection_confidence = min_detection_confidence,
             min_tracking_confidence = min_tracking_confidence
