@@ -52,9 +52,12 @@ def run_pose_preview(camera_index: int = 0) -> None:
             left_hip = landmarks.landmark[mp_pose.PoseLandmark.LEFT_HIP]
             right_hip = landmarks.landmark[mp_pose.PoseLandmark.RIGHT_HIP]
             left_shoulder = landmarks.landmark[mp_pose.PoseLandmark.LEFT_SHOULDER]
-            hip_y = (left_hip.y + right_hip.y)/2
+            right_shoulder = landmarks.landmark[mp_pose.PoseLandmark.RIGHT_SHOULDER]
 
-            print(f"hip_y={left_hip.y:.3f}  calibrating= {calibrator.is_calibrating()} baseline= {calibrator.baseline_y}", end="\r")
+            hip_y = (left_hip.y + right_hip.y)/2
+            shoulder_x = (left_shoulder.x + right_shoulder.x)/2
+
+            print(f"hip_y={hip_y:.3f} shoulder_x={shoulder_x:.3f} \ncalibrating= {calibrator.is_calibrating()} \nbaseline_y= {calibrator.baseline_y} baseline_x= {calibrator.baseline_x}", end="\r")
         
             
         if calibrator.is_calibrating():
