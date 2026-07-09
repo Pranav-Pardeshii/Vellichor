@@ -1,6 +1,6 @@
 import time 
 class GestureDebouncer:
-    def __init__(self, cooldown_seconds: float = 0.3):
+    def __init__(self, cooldown_seconds: float = 0.5):
         self.cooldown_seconds = cooldown_seconds
         self.last_fired = {}
     def should_fire(self, gesture: str)->bool:
