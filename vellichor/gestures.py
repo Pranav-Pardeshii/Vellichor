@@ -10,8 +10,8 @@ def classify_vertical_movement(current_y: float, baseline_y: float, threshold: f
 def classify_horizontal_movement(current_x: float, baseline_x: float, threshold:float = 0.20) -> str:
     diff = current_x - baseline_x
     if diff < -threshold:
-        return "lean left"
+        return "lean_left"
     elif diff > threshold:
-        return "lean right"
+        return "lean_right"
     else:
         return "neutral"
