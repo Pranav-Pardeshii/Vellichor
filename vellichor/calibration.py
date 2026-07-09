@@ -18,7 +18,7 @@ class Calibrator:
         else:
             return False
 
-    def add_sample(self, hip_y: float, shoulder_x: float) -> None:
+    def add_sample(self, shoulder_x: float, hip_y: float) -> None:
         if self.is_calibrating():
             self.samples.append((shoulder_x, hip_y))
     
