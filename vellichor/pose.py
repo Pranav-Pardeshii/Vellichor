@@ -73,7 +73,7 @@ def run_pose_preview(camera_index: int = 0) -> None:
                 h, w, _ = frame.shape
                 baseline_pixel_x = int(calibrator.baseline_x * w)
                 baseline_pixel_y = int(calibrator.baseline_y * h)
-                cv2.line(frame, (0, baseline_pixel_x), (h, baseline_pixel_x), (0, 255, 0), 2)
+                cv2.line(frame, (baseline_pixel_x, 0), (baseline_pixel_x, h), (0, 255, 0), 2)
                 cv2.putText(
                     frame, "baseline", (10, baseline_pixel_x - 10),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0,255, 0), 2,
