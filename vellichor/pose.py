@@ -2,7 +2,7 @@ import cv2
 import mediapipe as mp
 from vellichor.capture import run_loop
 from vellichor.calibration import Calibrator
-from vellichor.gestures import classify_vertical_movement
+from vellichor.gestures import classify_vertical_movement, classify_horizontal_movement
 
 mp_pose = mp.solutions.pose
 mp_drawing = mp.solutions.drawing_utils
@@ -86,8 +86,10 @@ def run_pose_preview(camera_index: int = 0) -> None:
                     frame, "baseline", (10, baseline_pixel_y - 10),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 0, 0), 2,
                 )
-                movement = classify_vertical_movement(current_y=hip_y, baseline_y=calibrator.baseline_y)
-                cv2.putText(frame, movement.upper(), (10, 110), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 255), 2)
+                movement_vertical = classify_vertical_movement(current_y=hip_y, baseline_y=calibrator.baseline_y)
+                cv2.putText(frame, movement_vertical.upper(), (10, 110), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 255), 2)
+                movement_horizontal = classify_horizontal_movement(current_x=shoulder_x, baseline_x=calibrator.baseline_x)
+                cv2.putText(frame, movement_horizontal.upper(), (210, 110), cv2.FONT_HERSHEY_COMPLEX, 1, (255, 0, 255), 2)
 
         return frame
     
