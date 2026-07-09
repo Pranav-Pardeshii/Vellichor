@@ -86,7 +86,7 @@ def run_pose_preview(camera_index: int = 0) -> None:
                 movement = classify_vertical_movement(current_y=hip_y, baseline_y=calibrator.baseline_y)
                 cv2.putText(frame, movement.upper(), (10, 110), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 255), 2)
 
-            return frame
+        return frame
     
     try:
         run_loop(camera_index=camera_index, on_frame=on_frame, window_name="Vellichor Phase 1: Pose review")
