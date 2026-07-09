@@ -4,6 +4,7 @@ from vellichor.capture import run_loop
 from vellichor.calibration import Calibrator
 from vellichor.gestures import classify_vertical_movement, classify_horizontal_movement
 from vellichor.debounce import GestureDebouncer
+from vellichor.controller import KeyController
 
 mp_pose = mp.solutions.pose
 mp_drawing = mp.solutions.drawing_utils
@@ -44,6 +45,7 @@ def run_pose_preview(camera_index: int = 0) -> None:
     calibrator = Calibrator()
     extractor = PoseExtractor()
     debouncer = GestureDebouncer()
+    controller = KeyController
 
     def on_frame(frame):
         landmarks = extractor.process(frame)
@@ -96,7 +98,9 @@ def run_pose_preview(camera_index: int = 0) -> None:
 
                 gesture = movement_vertical if movement_vertical != "neutral" else movement_horizontal
                 if debouncer.should_fire(gesture):
-                    print(f"\n>>>Fired {gesture}")
+                    print(f"\n>>>> Fired {gesture}")
+                    controller.press(gesture=gesture)
+                    
 
         return frame
     
