@@ -57,7 +57,7 @@ def run_pose_preview(camera_index: int = 0) -> None:
             hip_y = (left_hip.y + right_hip.y)/2
             shoulder_x = (left_shoulder.x + right_shoulder.x)/2
 
-            print(f"hip_y={hip_y:.3f} shoulder_x={shoulder_x:.3f} \ncalibrating= {calibrator.is_calibrating()} \nbaseline_y= {calibrator.baseline_y} baseline_x= {calibrator.baseline_x}", end="\r")
+            print(f"hip_y={hip_y:.3f} shoulder_x={shoulder_x:.3f} \ncalibrating= {calibrator.is_calibrating()} \nbaseline_y= {calibrator.baseline_y:.3f} baseline_x= {calibrator.baseline_x:.3f}", end="\r")
         
             
             if calibrator.is_calibrating():
