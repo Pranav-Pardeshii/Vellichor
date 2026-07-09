@@ -7,5 +7,5 @@ def classify_vertical_movement(current_y: float, baseline_y: float, threshold: f
     else:
         return "neutral"
     
-def classify_vertical_movement(current_x: float, baseline_x: float, threshold:float = 0.05) -> str:
+def classify_horizontal_movement(current_x: float, baseline_x: float, threshold:float = 0.05) -> str:
     pass
