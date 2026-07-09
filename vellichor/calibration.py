@@ -7,6 +7,7 @@ class Calibrator:
         self.start_time = None
         self.samples = []
         self.baseline_y = None
+        self.baseline_x = None
 
     def is_calibrating(self) -> bool:
         if self.start_time is None :
@@ -17,9 +18,12 @@ class Calibrator:
         else:
             return False
 
-    def add_sample(self, hip_y: float) -> None:
+    def add_sample(self, hip_y: float, shoulder_x: float) -> None:
         if self.is_calibrating():
-            self.samples.append(hip_y)
+            self.samples.append((shoulder_x, hip_y))
     
     def finalize(self)-> None:
-        self.baseline_y = sum(self.samples)/ len(self.samples)
+        x_coords, y_coords = zip(*self.samples)
+        self.baseline_x = sum(x_coords)/len(x_coords)
+        self.baseline_y = sum(y_coords)/ len(y_coords)
+
