@@ -45,7 +45,7 @@ def run_pose_preview(camera_index: int = 0) -> None:
     calibrator = Calibrator()
     extractor = PoseExtractor()
     debouncer = GestureDebouncer()
-    controller = KeyController
+    controller = KeyController()
 
     def on_frame(frame):
         landmarks = extractor.process(frame)
