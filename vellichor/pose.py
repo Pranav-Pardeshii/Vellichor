@@ -1,6 +1,7 @@
 import cv2
 import mediapipe as mp
 from vellichor.capture import run_loop
+from vellichor.calibration import Calibrator
 
 mp_pose = mp.solutions.pose
 mp_drawing = mp.solutions.drawing_utils
@@ -38,17 +39,40 @@ class PoseExtractor:
 
 
 def run_pose_preview(camera_index: int = 0) -> None:
+    calibrator = Calibrator()
     extractor = PoseExtractor()
 
     def on_frame(frame):
         landmarks = extractor.process(frame)
         extractor.draw_landmarks(frame, landmarks)
 
+
         if landmarks is not None:
             left_hip = landmarks.landmark[mp_pose.PoseLandmark.LEFT_HIP]
+            right_hip = landmarks.landmark[mp_pose.PoseLandmark.RIGHT_HIP]
             left_shoulder = landmarks.landmark[mp_pose.PoseLandmark.LEFT_SHOULDER]
-            print(f"hip_y={left_hip.y:.3f}  shoulder_y={left_shoulder.y:.3f}", end="\r")
+            hip_y = (left_hip.y + right_hip.y)/2
 
+            print(f"hip_y={left_hip.y:.3f}  calibrating= {calibrator.is_calibrating()} baseline= {calibrator.baseline_y}", end="\r")
+        
+            
+        if calibrator.is_calibrating():
+            calibrator.add_sample(hip_y)
+            cv2.putText(
+                    frame, "CALIBRATING - hold still",
+                    (10, 70), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 165, 255), 2,
+                )
+        elif calibrator.baseline_y is None:
+            calibrator.finalize()
+            print(f"\nCalibration done. baseline_y = {calibrator.baseline_y:.3f}")
+        else:
+                h, w, _ = frame.shape
+                baseline_pixel_y = int(calibrator.baseline_y * h)
+                cv2.line(frame, (0, baseline_pixel_y), (w, baseline_pixel_y), (255, 0, 0), 2)
+                cv2.putText(
+                    frame, "baseline", (10, baseline_pixel_y - 10),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 0, 0), 2,
+                )
         return frame
     
     try:
