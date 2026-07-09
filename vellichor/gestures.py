@@ -6,3 +6,6 @@ def classify_vertical_movement(current_y: float, baseline_y: float, threshold: f
         return "duck"
     else:
         return "neutral"
+    
+def classify_vertical_movement(current_x: float, baseline_x: float, threshold:float = 0.05) -> str:
+    pass

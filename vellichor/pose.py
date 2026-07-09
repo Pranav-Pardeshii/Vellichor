@@ -60,18 +60,24 @@ def run_pose_preview(camera_index: int = 0) -> None:
             print(f"hip_y={hip_y:.3f} shoulder_x={shoulder_x:.3f} \ncalibrating= {calibrator.is_calibrating()} \nbaseline_y= {calibrator.baseline_y} baseline_x= {calibrator.baseline_x}", end="\r")
         
             
-        if calibrator.is_calibrating():
-            calibrator.add_sample(hip_y)
-            cv2.putText(
-                    frame, "CALIBRATING - hold still",
-                    (10, 70), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 165, 255), 2,
-                )
-        elif calibrator.baseline_y is None:
-            calibrator.finalize()
-            print(f"\nCalibration done. baseline_y = {calibrator.baseline_y:.3f}")
-        else:
+            if calibrator.is_calibrating():
+                calibrator.add_sample(shoulder_x, hip_y)
+                cv2.putText(
+                        frame, "CALIBRATING - hold still",
+                        (10, 70), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 165, 255), 2,
+                    )
+            elif calibrator.baseline_y is None or calibrator.baseline_x is None:
+                calibrator.finalize()
+                print(f"\nCalibration done. \nbaseline_y = {calibrator.baseline_y:.3f} baseline_x = {calibrator.baseline_x:.3f}")
+            else:
                 h, w, _ = frame.shape
+                baseline_pixel_x = int(calibrator.baseline_x * w)
                 baseline_pixel_y = int(calibrator.baseline_y * h)
+                cv2.line(frame, (0, baseline_pixel_x), (h, baseline_pixel_x), (0, 255, 0), 2)
+                cv2.putText(
+                    frame, "baseline", (10, baseline_pixel_x - 10),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0,255, 0), 2,
+                )
                 cv2.line(frame, (0, baseline_pixel_y), (w, baseline_pixel_y), (255, 0, 0), 2)
                 cv2.putText(
                     frame, "baseline", (10, baseline_pixel_y - 10),
@@ -80,7 +86,7 @@ def run_pose_preview(camera_index: int = 0) -> None:
                 movement = classify_vertical_movement(current_y=hip_y, baseline_y=calibrator.baseline_y)
                 cv2.putText(frame, movement.upper(), (10, 110), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 255), 2)
 
-        return frame
+            return frame
     
     try:
         run_loop(camera_index=camera_index, on_frame=on_frame, window_name="Vellichor Phase 1: Pose review")
