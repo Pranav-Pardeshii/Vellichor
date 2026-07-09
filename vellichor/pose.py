@@ -57,7 +57,10 @@ def run_pose_preview(camera_index: int = 0) -> None:
             hip_y = (left_hip.y + right_hip.y)/2
             shoulder_x = (left_shoulder.x + right_shoulder.x)/2
 
-            print(f"hip_y={hip_y:.3f} shoulder_x={shoulder_x:.3f} \ncalibrating= {calibrator.is_calibrating()} \nbaseline_y= {calibrator.baseline_y} baseline_x= {calibrator.baseline_x}", end="\r")
+            baseline_x_str = f"{calibrator.baseline_x:.3f}" if calibrator.baseline_x is not None else "None"
+            baseline_y_str = f"{calibrator.baseline_y:.3f}" if calibrator.baseline_y is not None else "None"
+
+            print(f"shoulder_x={shoulder_x:.3f} hip_y={hip_y:.3f} calibrating= {calibrator.is_calibrating()} baseline_x= {baseline_x_str} baseline_y= {baseline_y_str}", end="\r")
         
             
             if calibrator.is_calibrating():
@@ -68,7 +71,7 @@ def run_pose_preview(camera_index: int = 0) -> None:
                     )
             elif calibrator.baseline_y is None or calibrator.baseline_x is None:
                 calibrator.finalize()
-                print(f"\nCalibration done. \nbaseline_y = {calibrator.baseline_y:.3f} baseline_x = {calibrator.baseline_x:.3f}")
+                print(f"\nCalibration done. \n baseline_x = {calibrator.baseline_x:.3f} baseline_y = {calibrator.baseline_y:.3f}")
             else:
                 h, w, _ = frame.shape
                 baseline_pixel_x = int(calibrator.baseline_x * w)
